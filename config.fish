@@ -11,11 +11,11 @@ end
 
 # ALIASES
 # =======
-alias bat "batcat --italic-text=always"
+#alias bat "batcat --italic-text=always"
 alias mdv "mdv --theme dark --watch"
 alias ls "eza --icons=auto"
 alias dwdiff "dwdiff -c"
-alias fd "fdfind --hyperlink"
+alias fd "fd --hyperlink"
 alias nano nvim # Whenever I copy a command from online and they use nano 🤮
 
 function rd --description "cd to a recent directory" --wraps cd # `rd` for "recent directory"
@@ -67,6 +67,7 @@ abbr nd nextd # also can press alt+rarrow
 abbr pd prevd # also can press alt+larrow
 abbr s "" # in case I type l\ns then the s disappears
 abbr lt "ls --tree"
+abbr lh "ls -lAh"
 abbr la "ls -A"
 abbr lf "ls -F"
 abbr ll "ls -lh"
@@ -151,12 +152,23 @@ export EDITOR=nvim
 export PATH="$PATH:$HOME/go/bin:/snap/bin:$HOME/.cargo/bin"
 export TERMINFO_DIRS="$HOME/.terminfo:/usr/local/share/terminfo:"
 export COWPATH="$HOME/.local/share/cowsay/cows/true-color/:$HOME/.local/share/cowsay/cows:/usr/share/cowsay/cows"
-# export PAGER="batcat"
+#export PAGER="batcat"
 
 # SHELL WRAPPERS
 # ==============
-eval "$(zoxide init fish)"
-source /home/sim-likes-pi/.local/share/undo/undo.fish
+# Zoxide
+# ------
+# Zoxide initialization for Fish 4.x because this version is weird and changed the config path
+function __zoxide_cd_internal
+    builtin cd $argv
+end
+
+zoxide init fish | source
+
+# Undo
+# ----
+fish_add_path $HOME/.local/bin
+# source $HOME/.local/share/undo/undo.fish
 
 # Yazi
 # ----
