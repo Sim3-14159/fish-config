@@ -74,7 +74,7 @@ abbr ll "ls -lh"
 abbr cl clear
 abbr py python
 abbr pf "ps --forest"
-abbr pymol "env -u PYTHONPATH -u PYENV_ROOT PATH=/usr/bin:/bin pymol"
+#abbr pymol "env -u PYTHONPATH -u PYENV_ROOT PATH=/usr/bin:/bin pymol"
 abbr q exit
 abbr u "cd .."
 abbr uu "cd ../.."
